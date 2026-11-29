@@ -12,18 +12,19 @@ function board(name, x, y, w, h, fill) {
   b.fills = [{ fillColor: fill || '#ffffff', fillOpacity: 1 }]; return b;
 }
 try {
+  try { penpot.currentPage.name = 'Sauna & Banya Icons'; } catch (e) {}
   const lib = penpot.library.local;
   // colors
   const COLORS = [['Ink', INK], ['Paper', PAPER], ['Ember', EMBER], ['Spruce', '#1d5c45'], ['Wood', '#d9b98c'], ['Steam', '#e9eef2'], ['Stone', '#9a948a'], ['Birch leaf', '#7fa65a']];
   for (const [n, c] of COLORS) { const lc = lib.createColor(); lc.name = n; lc.color = c; lc.opacity = 1; lc.path = 'Sauna'; }
   log('colors ok');
-  const COLS = 9, CELL = 96;
+  const COLS = 9, CELL = 128;
   const sets = [['line', 'Line icons', 'Line'], ['filled', 'Filled icons', 'Filled']];
   let oy = 0;
   for (const [key, title, path] of sets) {
     const list = DATA[key];
     const rows = Math.ceil(list.length / COLS);
-    const b = board(title, 0, oy, COLS * CELL + 64, rows * CELL + 120, '#ffffff');
+    const b = board(title, 0, oy, COLS * CELL + 64, rows * CELL + 110, '#ffffff');
     txt(title + ' — 24 px grid', 22, 700, INK, 32, oy + 28, b);
     list.forEach((ic, i) => {
       const g = penpot.createShapeFromSvg(ic.svg);
@@ -31,16 +32,17 @@ try {
       g.name = ic.name;
       b.appendChild(g);
       const cx = 32 + (i % COLS) * CELL, cy = oy + 84 + Math.floor(i / COLS) * CELL;
-      g.x = cx + (CELL - 24) / 2 - 12; g.y = cy;
+      g.x = cx + (CELL - 24) / 2 - 4; g.y = cy;
       const comp = lib.createComponent([g]);
       comp.name = ic.name; comp.path = path;
-      const l = txt(ic.name, 10, 400, MUTED, cx - 8, cy + 34, b);
+      const l = txt(ic.name, 11, 400, MUTED, cx + 4, cy + 34, b);
+      try { l.growType = 'auto-height'; l.resize(CELL - 16, 28); l.textAlign = 'center'; l.x = cx + 4; l.y = cy + 34; } catch (e) { log('label', String(e)); }
     });
     log(key, 'done', list.length);
-    oy += rows * CELL + 120 + 80;
+    oy += rows * CELL + 110 + 80;
   }
   // palette board
-  const pb = board('Colors', 0, oy, 9 * 96 + 64, 200, '#ffffff');
+  const pb = board('Colors', 0, oy, COLS * CELL + 64, 200, '#ffffff');
   txt('Colors', 22, 700, INK, 32, oy + 28, pb);
   COLORS.forEach(([n, c], i) => {
     const r = penpot.createRectangle(); pb.appendChild(r); r.resize(72, 72); r.x = 32 + i * 104; r.y = oy + 76; r.borderRadius = 6;
@@ -49,18 +51,18 @@ try {
   });
   oy += 280;
   // cover 16:9
-  const cv = board('Cover', 1100, 0, 1390, 781, PAPER);
-  txt('Sauna & Banya Icons', 72, 700, INK, 1100 + 96, 96, cv);
-  txt('72 Penpot components · line + filled · 24 px grid', 28, 400, MUTED, 1100 + 96, 200, cv);
+  const cv = board('Cover', 1400, 0, 1390, 781, PAPER);
+  txt('Sauna & Banya Icons', 72, 700, INK, 1400 + 96, 96, cv);
+  txt('72 Penpot components · line + filled · 24 px grid', 28, 400, MUTED, 1400 + 96, 200, cv);
   const pick = ['Sauna hat', 'Bucket sauna hat', 'Sauna stove with stones', 'Sauna bucket and ladle', 'Birch whisk', 'Thermometer', 'Sand timer', 'Steam', 'Cold plunge', 'Barrel sauna', 'Towel', 'Robe'];
   pick.forEach((name, i) => {
     const set = i % 2 ? DATA.filled : DATA.line;
     const ic = set.find(x => x.name === name) || DATA.line[i];
     const g = penpot.createShapeFromSvg(ic.svg); cv.appendChild(g);
-    g.resize(96, 96); g.x = 1100 + 96 + (i % 6) * 200; g.y = 330 + Math.floor(i / 6) * 180;
+    g.resize(96, 96); g.x = 1400 + 96 + (i % 6) * 200; g.y = 330 + Math.floor(i / 6) * 180;
   });
-  const bar = penpot.createRectangle(); cv.appendChild(bar); bar.resize(96, 8); bar.x = 1100 + 96; bar.y = 270; bar.fills = [{ fillColor: EMBER, fillOpacity: 1 }];
-  txt('by DIVELUX · diveluxsaunahat.com · CC BY 4.0', 22, 400, MUTED, 1100 + 96, 700, cv);
+  const bar = penpot.createRectangle(); cv.appendChild(bar); bar.resize(96, 8); bar.x = 1400 + 96; bar.y = 270; bar.fills = [{ fillColor: EMBER, fillOpacity: 1 }];
+  txt('by DIVELUX · diveluxsaunahat.com · CC BY 4.0', 22, 400, MUTED, 1400 + 96, 700, cv);
   log('ALL DONE');
 } catch (e) { log('ERROR', String(e), e && e.stack); }
 penpot.closePlugin && penpot.closePlugin();
