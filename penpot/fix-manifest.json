@@ -1,0 +1,9 @@
+{
+ "name": "Sauna icons fix",
+ "description": "Centers labels.",
+ "code": "divelux/sauna-icons/10813ea7500f7f2359bce1285bc0ef3d0a939331/penpot/fix.js",
+ "permissions": [
+  "content:read",
+  "content:write"
+ ]
+}
