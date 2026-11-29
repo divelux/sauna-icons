@@ -1,7 +1,7 @@
 {
  "name": "Sauna icons builder",
  "description": "Builds the DIVELUX Sauna & Banya Icons library in the current file.",
- "code": "plugin.js",
+ "code": "divelux/sauna-icons/06f7920e32a0b26dd8f846358e091ae714250983/penpot/plugin.js",
  "permissions": [
   "content:read",
   "content:write",
